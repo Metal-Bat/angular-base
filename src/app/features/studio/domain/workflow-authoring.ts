@@ -18,6 +18,7 @@ export type CanvasNode = {
   position: Point;
   ports: readonly CanvasPort[];
   outcomes?: readonly string[];
+  suggestedOutcome?: string;
   canContinue?: boolean;
 };
 export type CanvasEdge = {

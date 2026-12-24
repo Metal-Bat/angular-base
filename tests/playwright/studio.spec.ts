@@ -104,9 +104,8 @@ test('direct connections require an outcome and retain it on save/reopen', async
   await review.locator('.node-handle').click();
   const choice = canvas.locator('.connection-choice');
   await expect(
-    choice.getByRole('button', { name: 'Connect', exact: true }),
-  ).toBeDisabled();
-  await choice.getByLabel('Control outcome', { exact: true }).fill('next');
+    choice.getByLabel('Control outcome', { exact: true }),
+  ).toHaveValue('next');
   await choice.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(
     canvas.locator('.transition-label').filter({ hasText: /^next$/ }),

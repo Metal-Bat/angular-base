@@ -100,7 +100,6 @@ export abstract class WorkflowInteractions extends WorkflowStepActions {
     this.document();
     return this.history.canRedo;
   });
-  readonly dockTab = signal('steps');
   async removeSelection(
     keys = this.selectionKeys().length
       ? this.selectionKeys()
@@ -207,7 +206,7 @@ export abstract class WorkflowInteractions extends WorkflowStepActions {
   constructor() {
     super();
     effect(() => {
-      if (this.selected() || this.inspectedConnection()) {
+      if (this.opensProperties(this.selected() || this.inspectedConnection())) {
         this.dockTab.set('properties');
       }
     });

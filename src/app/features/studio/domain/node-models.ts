@@ -1,10 +1,42 @@
 import { subprocessRouteChoices } from './subprocess-routes';
 import { transformSchemas } from './transform-contract';
 import { inspectorFor } from './node-inspector';
+import { arrangeCanvas } from './arrange-canvas';
 import { stepTypeTitle, workflowStepName } from './workflow-labels';
 import { Workspace } from './authoring';
-import { CanvasNode, graphSteps } from './workflow-authoring';
+import { canvasEdges, CanvasNode, graphSteps } from './workflow-authoring';
 import { JsonObject } from '../../forms/domain/runtime-document';
+/** Outcomes the backend emits for handlers that declare none in the catalog. */
+const defaultOutcomes: Readonly<Record<string, string>> = {
+  timer: 'elapsed',
+  event_wait: 'received',
+  human_task: '',
+  decision: '',
+};
+function stepOutcomes(
+  step: JsonObject,
+  declared: readonly string[],
+  subprocess: boolean,
+): string[] {
+  const contract = step['task_contract'] as JsonObject | undefined;
+  const actions = subprocess
+    ? []
+    : ((contract?.['actions'] ?? []) as JsonObject[]);
+  return [
+    ...new Set([
+      ...declared,
+      ...actions
+        .map((action) => action['outcome_key'])
+        .filter((key): key is string => typeof key === 'string' && !!key),
+    ]),
+  ];
+}
+function suggestOutcome(outcomes: readonly string[], handler?: string): string {
+  if (outcomes.length) {
+    return outcomes.length === 1 ? outcomes[0] : '';
+  }
+  return handler ? (defaultOutcomes[handler] ?? 'next') : '';
+}
 export function nodeModels(
   workspace: Workspace,
   catalog: readonly JsonObject[],
@@ -16,7 +48,7 @@ export function nodeModels(
   } catch {
     return [];
   }
-  return steps.map((step, index) => {
+  const nodes = steps.map((step, index): CanvasNode => {
     const entry = catalog.find(
       (row) =>
         (row['metadata'] as JsonObject | undefined)?.['ref_id'] ===
@@ -47,6 +79,11 @@ export function nodeModels(
               : ((port['value_schema'] ?? {}) as JsonObject),
         }))
       : [];
+    const outcomes = stepOutcomes(
+      step,
+      subprocess ? child.outcomes : (inspector?.outcomes ?? []),
+      subprocess,
+    );
     return {
       key: String(step['key']),
       canContinue:
@@ -58,20 +95,26 @@ export function nodeModels(
         y: 40 + Math.floor(index / 4) * 240,
       },
       ports,
-      outcomes: [
-        ...new Set([
-          ...(subprocess ? child.outcomes : (inspector?.outcomes ?? [])),
-          ...(
-            (subprocess
-              ? []
-              : ((step['task_contract'] as JsonObject | undefined)?.[
-                  'actions'
-                ] ?? [])) as JsonObject[]
-          )
-            .map((action) => action['outcome_key'])
-            .filter((key): key is string => typeof key === 'string' && !!key),
-        ]),
-      ],
+      outcomes,
+      suggestedOutcome: suggestOutcome(outcomes, inspector?.handler_key),
     };
   });
+  if (
+    Object.keys(workspace.positions).length ||
+    !canvasEdges(workspace.graph, nodes).length
+  ) {
+    return nodes;
+  }
+  // Graphs that were never laid out (seeded or API-created) follow their flow.
+  const sizes = Object.fromEntries(
+    nodes.map((node) => [
+      node.key,
+      { width: 240, height: 150 + node.ports.length * 29 },
+    ]),
+  );
+  const { positions } = arrangeCanvas(workspace, nodes, sizes, 'right');
+  return nodes.map((node) => ({
+    ...node,
+    position: positions[node.key] ?? node.position,
+  }));
 }

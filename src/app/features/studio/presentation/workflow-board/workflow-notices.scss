@@ -1,0 +1,12 @@
+.pending-notice,
+.readonly-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block: 0.5rem;
+  font-size: 0.875rem;
+}
+.pending-notice {
+  padding: 0.375rem 0.75rem;
+}
