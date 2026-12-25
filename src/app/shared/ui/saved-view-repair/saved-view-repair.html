@@ -28,7 +28,16 @@
           {{ "Default columns" | localize }}
         }
       </p>
-      <p-table [value]="section.filters">
+      <p-table
+        [pt]="{
+          tableContainer: {
+            tabindex: '0',
+            role: 'region',
+            'aria-label': 'Data table' | localize,
+          },
+        }"
+        [value]="section.filters"
+      >
         <ng-template #header
           ><tr>
             <th scope="col">{{ "Field" | localize }}</th>

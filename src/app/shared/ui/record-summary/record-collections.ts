@@ -19,6 +19,13 @@ type CollectionView = Omit<PresentedCollection, 'columns'> & {
     @for (collection of items(); track collection.key) {
       <section class="mt-5" [attr.aria-label]="collection.label">
         <p-table
+          [pt]="{
+            tableContainer: {
+              tabindex: '0',
+              role: 'region',
+              'aria-label': collection.label,
+            },
+          }"
           [tableStyle]="{ 'min-width': '24rem' }"
           [value]="collection.rows"
         >

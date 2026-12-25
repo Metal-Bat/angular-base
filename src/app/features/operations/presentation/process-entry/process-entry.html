@@ -48,7 +48,16 @@
     >
   }
   <h2>{{ "Current positions" | localize }}</h2>
-  <p-table [value]="process.positions.slice()">
+  <p-table
+    [pt]="{
+      tableContainer: {
+        tabindex: '0',
+        role: 'region',
+        'aria-label': 'Current positions' | localize,
+      },
+    }"
+    [value]="process.positions.slice()"
+  >
     <ng-template #header
       ><tr>
         <th scope="col">{{ "Step" | localize }}</th>
