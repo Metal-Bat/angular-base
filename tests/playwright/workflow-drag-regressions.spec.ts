@@ -44,6 +44,7 @@ test('A published version can be copied into an editable draft', async ({
     const body = await response.json();
     body.data.status = 'PUBLISHED';
     body.data.workflow_ref_id = 'owned-workflow';
+    body.data.default_priority = 7;
     await route.fulfill({ response, json: body });
   });
   await page.route(versions + '/search', (route) =>
@@ -101,6 +102,7 @@ test('A published version can be copied into an editable draft', async ({
   expect(created).toMatchObject({
     workflow_ref_id: 'owned-workflow',
     number: 5,
+    default_priority: 7,
   });
   expect(saved).toMatchObject({ graph: { steps: [{}, {}] } });
   await dropFirstStep(page, 40, 400);
