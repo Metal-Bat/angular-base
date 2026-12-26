@@ -1,0 +1,36 @@
+@if (view().status() && view().status() !== "DRAFT") {
+  <p class="readonly-notice" role="status">
+    {{
+      "Read-only workflow version. Open Workflow versions to create or choose a draft."
+        | localize
+    }}
+    @if (view().versionParent()) {
+      <button
+        pButton
+        size="small"
+        type="button"
+        [disabled]="view().busy() || copying()"
+        (click)="editAsDraft()"
+      >
+        {{ "Edit a copy as draft" | localize }}
+      </button>
+    }
+  </p>
+}
+@if (view().pending().length) {
+  <p class="pending-notice" role="status">
+    {{ "Apply or discard pending inspector edits before saving." | localize }}
+    {{ "The canvas and step list are locked until then." | localize }}
+    @if (view().dockTab() !== "properties") {
+      <button
+        pButton
+        severity="secondary"
+        size="small"
+        type="button"
+        (click)="view().dockTab.set('properties')"
+      >
+        {{ "Properties" | localize }}
+      </button>
+    }
+  </p>
+}

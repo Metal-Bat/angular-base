@@ -31,9 +31,9 @@ import {
   connectWorkspace,
   graphSteps,
 } from '../../domain/workflow-authoring';
-
 import { nodeModels } from '../../domain/node-models';
 import { readablePalette } from '../../domain/workflow-labels';
+import { WorkflowNotices } from './workflow-notices';
 import { WorkflowPalette } from '../workflow-palette/workflow-palette';
 import { WorkflowInteractions } from './workflow-interactions';
 @Component({
@@ -42,6 +42,7 @@ import { WorkflowInteractions } from './workflow-interactions';
   selector: 'app-workflow-board',
   imports: [
     WorkflowInterfaceEditor,
+    WorkflowNotices,
     WorkflowPalette,
     WorkflowSelection,
     WorkflowHistory,
@@ -116,6 +117,7 @@ export class WorkflowBoard extends WorkflowInteractions {
     this.typeKey = key;
     this.stepKey = stepKey;
     const before = this.nodes().length;
+    this.placedStep = point ? stepKey : '';
     this.add(point);
     if (this.nodes().length > before) {
       this.paletteSelection.set('');
@@ -205,6 +207,7 @@ export class WorkflowBoard extends WorkflowInteractions {
       this.viewport(viewport),
   }));
   override select(key: string): void {
+    this.revisitPlacedStep(key);
     this.inspectedConnection.set('');
     this.revealStep();
     if (key === this.selected()) {

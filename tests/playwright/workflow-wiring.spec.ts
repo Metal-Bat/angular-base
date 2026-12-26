@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures';
 
-test('Pointer control wiring requires an explicit outcome and persists only the intended transition', async ({
+test('Pointer control wiring suggests an outcome and persists only the confirmed transition', async ({
   page,
   appURL,
 }): Promise<void> => {
@@ -33,9 +33,8 @@ test('Pointer control wiring requires an explicit outcome and persists only the 
   const chooser = page.locator('.connection-choice');
   await expect(chooser).toBeVisible();
   await expect(
-    chooser.getByRole('button', { name: 'Connect', exact: true }),
-  ).toBeDisabled();
-  await chooser.getByLabel('Control outcome', { exact: true }).fill('next');
+    chooser.getByLabel('Control outcome', { exact: true }),
+  ).toHaveValue('next');
   await chooser.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(chooser).toHaveCount(0);
   const write = page.waitForRequest(

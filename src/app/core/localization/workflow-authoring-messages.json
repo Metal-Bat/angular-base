@@ -213,5 +213,7 @@
   "Include author sample": "افزودن نمونه مؤلف",
   "Check object samples": "بررسی نمونه‌های شیء",
   "Value redacted": "مقدار پوشانده شده",
-  "Mapping preview failed. Retry or reload the current workflow version.": "پیش‌نمایش اتصال ناموفق بود. دوباره تلاش کنید یا نسخه جاری گردش کار را بارگیری کنید."
+  "Mapping preview failed. Retry or reload the current workflow version.": "پیش‌نمایش اتصال ناموفق بود. دوباره تلاش کنید یا نسخه جاری گردش کار را بارگیری کنید.",
+  "Edit a copy as draft": "ویرایش یک نسخهٔ پیش‌نویس",
+  "The canvas and step list are locked until then.": "تا آن زمان بوم و فهرست مرحله‌ها قفل هستند."
 }

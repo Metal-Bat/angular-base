@@ -1,0 +1,26 @@
+// Floats over the stage so finishing a connection never moves the diagram.
+.connection-choice {
+  position: absolute;
+  inset-block-start: 4.5rem;
+  inset-inline: 0.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--console-accent);
+  border-radius: 0.75rem;
+  background: var(--console-surface);
+  box-shadow: var(--console-shadow);
+}
+input {
+  inline-size: 10rem;
+}
+.confirm:enabled {
+  border-color: var(--console-accent);
+  background: var(--console-accent);
+  color: var(--console-surface);
+}
