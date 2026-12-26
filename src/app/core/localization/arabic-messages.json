@@ -1769,5 +1769,7 @@
   "Include author sample": "تضمين عينة المؤلف",
   "Check object samples": "فحص عينات الكائن",
   "Value redacted": "القيمة محجوبة",
-  "Mapping preview failed. Retry or reload the current workflow version.": "فشلت معاينة الربط. أعد المحاولة أو تحميل إصدار سير العمل الحالي."
+  "Mapping preview failed. Retry or reload the current workflow version.": "فشلت معاينة الربط. أعد المحاولة أو تحميل إصدار سير العمل الحالي.",
+  "Edit a copy as draft": "تحرير نسخة كمسودة",
+  "The canvas and step list are locked until then.": "لوحة العمل وقائمة الخطوات مقفلتان حتى ذلك الحين."
 }

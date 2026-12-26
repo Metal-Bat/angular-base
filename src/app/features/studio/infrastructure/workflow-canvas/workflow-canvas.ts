@@ -2,8 +2,7 @@ import { automaticConnectionRoutes } from './canvas-routing';
 import { canvasContextActions } from './canvas-context-actions';
 import { CanvasGuidance } from './canvas-guidance/canvas-guidance';
 import { CanvasGestures } from './canvas-gestures';
-import { FormsModule } from '@angular/forms';
-import { SelectControl } from '../../../../shared/ui/select-control/select-control';
+import { ConnectionChoice } from './connection-choice';
 import { CanvasToolbar } from './canvas-toolbar';
 import {
   ChangeDetectionStrategy,
@@ -30,8 +29,7 @@ import { ContextMenuControl } from '../../../../shared/ui/context-menu-control/c
   selector: 'app-workflow-canvas',
   imports: [
     CanvasGuidance,
-    FormsModule,
-    SelectControl,
+    ConnectionChoice,
     CanvasToolbar,
     ContextMenuControl,
     FFlowModule,
@@ -45,6 +43,8 @@ import { ContextMenuControl } from '../../../../shared/ui/context-menu-control/c
 export class WorkflowCanvas extends CanvasGestures {
   private readonly locale = inject(Locale);
   private readonly menu = viewChild(ContextMenuControl);
+  readonly controlTargets = ['control'];
+  readonly dataTargets = ['data'];
   readonly menuNode = signal('');
   readonly menuEdge = signal('');
   readonly inspectEdge = input<((id: string) => void) | null>(null);
@@ -77,7 +77,10 @@ export class WorkflowCanvas extends CanvasGestures {
       this.connect()(source, target);
       return;
     }
-    this.connectionOutcome.set('');
+    this.connectionOutcome.set(
+      this.nodes().find((node) => node.key === source.split(':')[1])
+        ?.suggestedOutcome ?? '',
+    );
     this.pendingConnection.set({ source, target });
   }
   confirmConnection(): void {

@@ -18,42 +18,8 @@
       </button>
     </div>
   }
-  @if (pendingConnection(); as connection) {
-    <section
-      class="connection-choice flex flex-wrap items-center gap-3 p-4"
-      [attr.aria-label]="'Control outcome' | localize"
-    >
-      <bdi>{{ connectionCaption() }}</bdi>
-      <label for="direct-outcome">{{ "Control outcome" | localize }}</label>
-      @if (connectionOutcomes().length) {
-        <app-select-control
-          inputId="direct-outcome"
-          [ngModel]="connectionOutcome()"
-          (ngModelChange)="connectionOutcome.set($event)"
-        >
-          <option value="">{{ "Choose" | localize }}</option>
-          @for (outcome of connectionOutcomes(); track outcome) {
-            <option [value]="outcome">{{ outcome }}</option>
-          }
-        </app-select-control>
-      } @else {
-        <input
-          id="direct-outcome"
-          [ngModel]="connectionOutcome()"
-          (ngModelChange)="connectionOutcome.set($event)"
-        />
-      }
-      <button
-        type="button"
-        [disabled]="disabled() || !connectionOutcome().trim()"
-        (click)="confirmConnection()"
-      >
-        {{ "Connect" | localize }}
-      </button>
-      <button type="button" (click)="pendingConnection.set(null)">
-        {{ "Cancel" | localize }}
-      </button>
-    </section>
+  @if (pendingConnection()) {
+    <app-connection-choice [view]="this" />
   }
   <div
     class="canvas-stage"
@@ -196,6 +162,7 @@
               <span
                 class="port-socket input-socket"
                 fConnector
+                fConnectorCategory="control"
                 fConnectorConnectableSide="left"
                 fConnectorType="target"
                 [fConnectorDisabled]="disabled() || readOnly()"
@@ -208,8 +175,10 @@
               <span
                 class="port-socket output-socket"
                 fConnector
+                fConnectorCategory="control"
                 fConnectorConnectableSide="right"
                 fConnectorType="source"
+                [fCanBeConnectedTo]="controlTargets"
                 [fConnectorDisabled]="disabled() || readOnly()"
                 [fConnectorId]="'control:' + node.key + ':out'"
               ></span>
@@ -222,8 +191,10 @@
                 <span
                   class="port-socket"
                   fConnector
+                  fConnectorCategory="data"
                   [class.input-socket]="port.direction === 'INPUT'"
                   [class.output-socket]="port.direction !== 'INPUT'"
+                  [fCanBeConnectedTo]="dataTargets"
                   [fConnectorConnectableSide]="
                     port.direction === 'INPUT' ? 'left' : 'right'
                   "

@@ -46765,16 +46765,22 @@
       "disposition": "PrimeNG-first for touched business UI; retain canonical native controls, native confirmation, Material/Ant Design compatibility showcase and Foblex adapter"
     },
     {
+      "path": "src/app/features/studio/infrastructure/workflow-canvas/connection-choice.html",
+      "owner": "APP-FE-020",
+      "delta": "REUSE",
+      "controls": ["app-select-control", "button", "input"],
+      "disposition": "PrimeNG-first for touched business UI; retain canonical native controls, native confirmation, Material/Ant Design compatibility showcase and Foblex adapter"
+    },
+    {
       "path": "src/app/features/studio/infrastructure/workflow-canvas/workflow-canvas.html",
       "owner": "APP-FE-020",
       "delta": "REUSE",
       "controls": [
         "app-canvas-guidance",
         "app-canvas-toolbar",
+        "app-connection-choice",
         "app-context-menu-control",
-        "app-select-control",
-        "button",
-        "input"
+        "button"
       ],
       "disposition": "PrimeNG-first for touched business UI; retain canonical native controls, native confirmation, Material/Ant Design compatibility showcase and Foblex adapter"
     },
@@ -47354,6 +47360,7 @@
         "app-workflow-editor-pane",
         "app-workflow-history",
         "app-workflow-interface-editor",
+        "app-workflow-notices",
         "app-workflow-palette",
         "app-workflow-selection",
         "app-workflow-step-action-dialog",
@@ -47373,6 +47380,13 @@
       "owner": "APP-FE-026",
       "delta": "REUSE",
       "controls": ["app-readiness-panel", "button"],
+      "disposition": "PrimeNG-first for touched business UI; retain canonical native controls, native confirmation, Material/Ant Design compatibility showcase and Foblex adapter"
+    },
+    {
+      "path": "src/app/features/studio/presentation/workflow-board/workflow-notices.html",
+      "owner": "APP-FE-021",
+      "delta": "REUSE",
+      "controls": ["button"],
       "disposition": "PrimeNG-first for touched business UI; retain canonical native controls, native confirmation, Material/Ant Design compatibility showcase and Foblex adapter"
     },
     {
@@ -47939,7 +47953,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 276,
+      "line": 264,
       "owner": "APP-FE-021",
       "source": "><label for=\"graph-json\">{{",
       "disposition": "REPLACE_NORMAL",
@@ -47947,7 +47961,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 280,
+      "line": 268,
       "owner": "APP-FE-021",
       "source": "><textarea",
       "disposition": "REPLACE_NORMAL",
@@ -47955,7 +47969,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 282,
+      "line": 270,
       "owner": "APP-FE-021",
       "source": "id=\"graph-json\"",
       "disposition": "REPLACE_NORMAL",
@@ -47963,7 +47977,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 285,
+      "line": 273,
       "owner": "APP-FE-021",
       "source": "[(ngModel)]=\"graphJson\"",
       "disposition": "REPLACE_NORMAL",

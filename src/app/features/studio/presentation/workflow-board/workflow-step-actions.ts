@@ -12,6 +12,23 @@ import { WorkflowLayout } from './workflow-layout';
 @Directive()
 export abstract class WorkflowStepActions extends WorkflowLayout {
   abstract select(key: string): void;
+  readonly dockTab = signal('steps');
+  /** Placing from the palette keeps it open for the next step. */
+  protected placedStep = '';
+  protected opensProperties(selection: string): boolean {
+    if (selection && selection === this.placedStep) {
+      return false;
+    }
+    this.placedStep = '';
+    return !!selection;
+  }
+  /** Clicking the placed step again is a deliberate request for its properties. */
+  protected revisitPlacedStep(key: string): void {
+    if (key && key === this.placedStep && key === this.selected()) {
+      this.placedStep = '';
+      this.dockTab.set('properties');
+    }
+  }
   readonly stepAction = signal<StepAction | null>(null);
   private stepSnapshot: Workspace | null = null;
   cancelStepAction(): void {

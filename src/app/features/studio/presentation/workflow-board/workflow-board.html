@@ -120,19 +120,7 @@
     <p role="status">{{ "Loading…" | localize }}</p>
   }
 
-  @if (status() && status() !== "DRAFT") {
-    <p class="readonly-notice" role="status">
-      {{
-        "Read-only workflow version. Open Workflow versions to create or choose a draft."
-          | localize
-      }}
-    </p>
-  }
-  @if (pending().length) {
-    <p class="pending-notice" role="status">
-      {{ "Apply or discard pending inspector edits before saving." | localize }}
-    </p>
-  }
+  <app-workflow-notices [view]="this" />
 </div>
 <div class="canvas-workspace" [class.dock-open]="dockOpen()">
   <div class="workflow-surface">

@@ -1,0 +1,37 @@
+<section
+  class="connection-choice"
+  [attr.aria-label]="'Control outcome' | localize"
+>
+  <bdi>{{ view().connectionCaption() }}</bdi>
+  <label for="direct-outcome">{{ "Control outcome" | localize }}</label>
+  @if (view().connectionOutcomes().length) {
+    <app-select-control
+      inputId="direct-outcome"
+      [ngModel]="view().connectionOutcome()"
+      (ngModelChange)="view().connectionOutcome.set($event)"
+    >
+      <option value="">{{ "Choose" | localize }}</option>
+      @for (outcome of view().connectionOutcomes(); track outcome) {
+        <option [value]="outcome">{{ outcome }}</option>
+      }
+    </app-select-control>
+  } @else {
+    <input
+      id="direct-outcome"
+      [ngModel]="view().connectionOutcome()"
+      (keydown.enter)="view().confirmConnection()"
+      (ngModelChange)="view().connectionOutcome.set($event)"
+    />
+  }
+  <button
+    class="confirm"
+    type="button"
+    [disabled]="view().disabled() || !view().connectionOutcome().trim()"
+    (click)="view().confirmConnection()"
+  >
+    {{ "Connect" | localize }}
+  </button>
+  <button type="button" (click)="view().pendingConnection.set(null)">
+    {{ "Cancel" | localize }}
+  </button>
+</section>
