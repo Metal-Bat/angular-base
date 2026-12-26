@@ -59,6 +59,10 @@ export type StudioPort = {
     document: Workspace,
   ): Promise<WorkspaceState>;
   promote(state: WorkspaceState): Promise<JsonObject>;
+  /** Checks that a published version can be copied; returns the plan to apply. */
+  planVersionCopy(version: string, workspace: string | null): Promise<string>;
+  /** Applies a plan once per command; returns the new draft's reference. */
+  copyVersion(version: string, command: string, plan: string): Promise<string>;
   options(
     documents: JsonObject,
     pointer: string,

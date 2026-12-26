@@ -1,5 +1,5 @@
 import { emptyWorkspace } from './authoring';
-import { nodeModels } from './node-models';
+import { keepDrawnPositions, nodeModels } from './node-models';
 
 const step = (key: string): Record<string, unknown> => ({
   key,
@@ -33,5 +33,18 @@ describe('Default workflow layout', () => {
     expect(
       Object.fromEntries(nodes.map((node) => [node.key, node.position])),
     ).toEqual(positions);
+  });
+  it('keeps every drawn position when the first one is saved', () => {
+    const current = { ...emptyWorkspace(), graph };
+    const drawn = nodeModels(current, []);
+    const next = { ...current, positions: { start: { x: 7, y: 8 } } };
+    const kept = keepDrawnPositions(current, next, drawn);
+    const at = (key: string): unknown =>
+      nodeModels(kept, []).find((node) => node.key === key)!.position;
+    expect(at('start')).toEqual({ x: 7, y: 8 });
+    for (const node of drawn.filter((item) => item.key !== 'start')) {
+      expect(at(node.key)).toEqual(node.position);
+    }
+    expect(keepDrawnPositions(kept, next, drawn)).toBe(next);
   });
 });

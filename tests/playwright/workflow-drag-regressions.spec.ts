@@ -37,37 +37,35 @@ test('A published version can be copied into an editable draft', async ({
   appURL,
 }) => {
   const versions = '**/api/v1/workflow-versions';
-  let saved: unknown = null;
-  let created: unknown = null;
+  let planned: unknown = null;
+  let applied: unknown = null;
+  let saved: { positions: object } | null = null;
   await page.route(versions + '/fixture-flow', async (route) => {
     const response = await route.fetch();
     const body = await response.json();
     body.data.status = 'PUBLISHED';
     body.data.workflow_ref_id = 'owned-workflow';
-    body.data.default_priority = 7;
     await route.fulfill({ response, json: body });
   });
-  await page.route(versions + '/search', (route) =>
-    route.fulfill({
+  await page.route(versions + '/fixture-flow/default-preview', (route) => {
+    planned = route.request().postDataJSON();
+    return route.fulfill({
       json: {
         success: true,
-        result: {
-          items: [{ ref_id: 'fixture-flow', number: 4, status: 'PUBLISHED' }],
-          page: 1,
-          size: 1,
-          total: 1,
-          total_pages: 1,
-        },
+        data: { plan_token: 'signed-plan', blockers: [] },
       },
-    }),
-  );
-  await page.route(versions, async (route) => {
-    created = route.request().postDataJSON();
-    await route.fulfill({
-      status: 201,
+    });
+  });
+  await page.route(versions + '/fixture-flow/default-apply', (route) => {
+    applied = route.request().postDataJSON();
+    return route.fulfill({
       json: {
         success: true,
-        data: { ref_id: 'copied-draft', number: 5, status: 'DRAFT' },
+        data: {
+          workflow_version_ref_id: 'copied-draft',
+          workspace_ref_id: 'copied-workspace',
+          replayed: false,
+        },
       },
     });
   });
@@ -88,7 +86,8 @@ test('A published version can be copied into an editable draft', async ({
       saved = route.request().postDataJSON().document;
     }
     body.data.workflow_version_ref_id = 'copied-draft';
-    body.data.document = saved ?? body.data.document;
+    // The service copies the graph without its layout.
+    body.data.document = saved ?? { ...body.data.document, positions: {} };
     await route.fulfill({ json: body });
   });
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -99,12 +98,13 @@ test('A published version can be copied into an editable draft', async ({
   await expect(page).toHaveURL(/copied-draft\/edit$/);
   await expect(page.locator('.readonly-notice')).toHaveCount(0);
   await expect(page.locator('.board-node')).toHaveCount(2);
-  expect(created).toMatchObject({
-    workflow_ref_id: 'owned-workflow',
-    number: 5,
-    default_priority: 7,
+  expect(planned).toEqual({
+    source_ref_id: 'fixture-flow',
+    mode: 'successor',
+    workspace_ref_id: 'workspace',
   });
-  expect(saved).toMatchObject({ graph: { steps: [{}, {}] } });
+  expect(applied).toMatchObject({ plan_token: 'signed-plan' });
+  expect(Object.keys(saved!.positions)).toHaveLength(2);
   await dropFirstStep(page, 40, 400);
   await expect(page.locator('.board-node')).toHaveCount(3);
 });

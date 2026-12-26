@@ -10,3 +10,12 @@
 .pending-notice {
   padding: 0.375rem 0.75rem;
 }
+// Wide editors always show the dock, so an active Properties tab is visible there.
+.dock-only {
+  display: none;
+}
+@container (max-width: 40rem) {
+  .dock-only {
+    display: inline-flex;
+  }
+}

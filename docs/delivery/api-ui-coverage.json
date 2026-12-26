@@ -15238,7 +15238,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -15349,7 +15351,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -15571,7 +15575,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -15682,7 +15688,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -15930,7 +15938,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16044,7 +16054,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16157,7 +16169,7 @@
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
       "consumers": [
         "src/app/features/studio/infrastructure/choice-request.ts",
-        "src/app/features/studio/infrastructure/studio-api.ts"
+        "src/app/features/studio/infrastructure/designer-operations.ts"
       ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
@@ -16291,7 +16303,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16402,7 +16416,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16513,7 +16529,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16624,7 +16642,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16754,7 +16774,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -16878,7 +16900,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -17002,7 +17026,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -17134,7 +17160,7 @@
       "template": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
       "consumers": [
         "src/app/features/studio/infrastructure/choice-request.ts",
-        "src/app/features/studio/infrastructure/studio-api.ts"
+        "src/app/features/studio/infrastructure/designer-operations.ts"
       ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
@@ -22788,7 +22814,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -23010,7 +23038,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -23115,7 +23145,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -23226,7 +23258,10 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts",
+        "src/app/features/studio/infrastructure/studio-api.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -23457,7 +23492,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -23899,7 +23936,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -34206,7 +34245,7 @@
       "template": "src/app/features/studio/presentation/studio-choice/studio-choice.html",
       "consumers": [
         "src/app/core/resources/resource-links.ts",
-        "src/app/features/studio/infrastructure/studio-api.ts"
+        "src/app/features/studio/infrastructure/designer-operations.ts"
       ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
@@ -34425,7 +34464,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -42627,7 +42668,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -42745,11 +42788,11 @@
       "owner": "APP-FE-021",
       "legacy": "STUDIO-01–10",
       "disposition": "normal",
-      "delta": "NEW",
+      "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": [],
+      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
       "metadataSources": [],
-      "consumerDiscovery": "NO_DIRECT_CODE_REFERENCE",
+      "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
       "permission": "Peer handoff required; see operation description and route guard",
       "input": {
@@ -42865,11 +42908,11 @@
       "owner": "APP-FE-021",
       "legacy": "STUDIO-01–10",
       "disposition": "normal",
-      "delta": "NEW",
+      "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": [],
+      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
       "metadataSources": [],
-      "consumerDiscovery": "NO_DIRECT_CODE_REFERENCE",
+      "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
       "permission": "Peer handoff required; see operation description and route guard",
       "input": {
@@ -42989,7 +43032,7 @@
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
       "consumers": [
         "src/app/features/records/infrastructure/agent-authoring-api.ts",
-        "src/app/features/studio/infrastructure/studio-api.ts"
+        "src/app/features/studio/infrastructure/designer-operations.ts"
       ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
@@ -43932,7 +43975,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -44513,7 +44558,9 @@
       "disposition": "normal",
       "delta": "EXTEND",
       "template": "src/app/features/studio/presentation/resource-catalog/resource-catalog.html",
-      "consumers": ["src/app/features/studio/infrastructure/studio-api.ts"],
+      "consumers": [
+        "src/app/features/studio/infrastructure/designer-operations.ts"
+      ],
       "metadataSources": [],
       "consumerDiscovery": "DIRECT_CODE_REFERENCE",
       "tests": [],
@@ -46744,7 +46791,7 @@
       "disposition": "PrimeNG-first for touched business UI; retain canonical native controls, native confirmation, Material/Ant Design compatibility showcase and Foblex adapter"
     },
     {
-      "path": "src/app/features/studio/infrastructure/studio-api.ts",
+      "path": "src/app/features/studio/infrastructure/designer-operations.ts",
       "owner": "APP-FE-020",
       "delta": "REUSE",
       "controls": [],

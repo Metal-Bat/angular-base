@@ -31,7 +31,7 @@ import {
   connectWorkspace,
   graphSteps,
 } from '../../domain/workflow-authoring';
-import { nodeModels } from '../../domain/node-models';
+import { keepDrawnPositions, nodeModels } from '../../domain/node-models';
 import { readablePalette } from '../../domain/workflow-labels';
 import { WorkflowNotices } from './workflow-notices';
 import { WorkflowPalette } from '../workflow-palette/workflow-palette';
@@ -237,13 +237,13 @@ export class WorkflowBoard extends WorkflowInteractions {
     if (this.readonly()) {
       return;
     }
-    graphSteps(next.graph);
-    const validated = readWorkspace(next);
+    const steps = graphSteps(next.graph);
+    const validated = readWorkspace(
+      keepDrawnPositions(this.document(), next, this.nodes()),
+    );
     this.history.record(this.document());
     this.document.set(validated);
-    const keys = new Set(
-      graphSteps(next.graph).map((step) => String(step['key'])),
-    );
+    const keys = new Set(steps.map((step) => String(step['key'])));
     this.selectionKeys.update((items) => items.filter((key) => keys.has(key)));
     this.syncSelection(next);
     this.graphJson = JSON.stringify(next.graph, null, 2);

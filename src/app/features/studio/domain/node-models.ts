@@ -37,6 +37,34 @@ function suggestOutcome(outcomes: readonly string[], handler?: string): string {
   }
   return handler ? (defaultOutcomes[handler] ?? 'next') : '';
 }
+/**
+ * One saved position turns automatic layout off for the whole graph, so the first
+ * edit that stores a position also stores where every other step is drawn.
+ */
+export function keepDrawnPositions(
+  current: Workspace,
+  next: Workspace,
+  drawn: readonly CanvasNode[],
+): Workspace {
+  if (
+    Object.keys(current.positions).length ||
+    !Object.keys(next.positions).length
+  ) {
+    return next;
+  }
+  const keys = new Set(graphSteps(next.graph).map((step) => step['key']));
+  return {
+    ...next,
+    positions: {
+      ...Object.fromEntries(
+        drawn
+          .filter((node) => keys.has(node.key))
+          .map((node) => [node.key, node.position]),
+      ),
+      ...next.positions,
+    },
+  };
+}
 export function nodeModels(
   workspace: Workspace,
   catalog: readonly JsonObject[],

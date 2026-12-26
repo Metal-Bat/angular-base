@@ -13,13 +13,13 @@ import { DraftCopy } from '../../application/draft-copy';
 import { STUDIO_API } from '../../bindings';
 import type { WorkflowInteractions } from './workflow-interactions';
 
-/** Stale or inactive workflows also answer 409, but always name their conflict. */
-function isNumberTaken(error: unknown): boolean {
+/** Only a definite rejection means that no draft was created. */
+function mayHaveCopied(error: unknown): boolean {
   return (
-    error instanceof ApiFailure &&
-    error.httpStatus === 409 &&
-    error.conflictKind === null &&
-    !error.uncertain
+    !(error instanceof ApiFailure) ||
+    error.uncertain ||
+    error.httpStatus === 0 ||
+    error.httpStatus >= 500
   );
 }
 
@@ -37,6 +37,10 @@ export class WorkflowNotices {
   readonly view = input.required<WorkflowInteractions>();
   readonly copying = signal(false);
   private copy: { source: string; draft: DraftCopy } | null = null;
+  openProperties(): void {
+    this.view().dockTab.set('properties');
+    this.view().dockOpen.set(true);
+  }
   async editAsDraft(): Promise<void> {
     const view = this.view();
     const source = view.reference();
@@ -46,24 +50,29 @@ export class WorkflowNotices {
     if (this.copy?.source !== source) {
       this.copy = {
         source,
-        draft: new DraftCopy(this.api, source, isNumberTaken),
+        draft: new DraftCopy(this.api, source, mayHaveCopied),
       };
     }
     this.copying.set(true);
     try {
-      const draft = await this.copy.draft.run(view.document());
-      this.copy = null;
-      if (view.reference() === source) {
-        await this.router.navigate([
+      const draft = await this.copy.draft.run();
+      // Kept until the draft opens, so a cancelled navigation cannot add another.
+      if (
+        view.reference() === source &&
+        (await this.router.navigate([
           '/studio/workflow-versions',
           draft,
           'edit',
-        ]);
+        ]))
+      ) {
+        this.copy = null;
       }
     } catch {
-      view.error.set(
-        'The operation failed or conflicted. Local WIP is retained; reload and reconcile before retrying.',
-      );
+      if (view.reference() === source) {
+        view.error.set(
+          'The operation failed or conflicted. Local WIP is retained; reload and reconcile before retrying.',
+        );
+      }
     } finally {
       this.copying.set(false);
     }

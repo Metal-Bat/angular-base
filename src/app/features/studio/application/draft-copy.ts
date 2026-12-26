@@ -1,67 +1,61 @@
-import { Workspace } from '../domain/authoring';
 import { StudioPort } from './studio-port';
 
 export type DraftCopyPort = Pick<
   StudioPort,
-  'get' | 'saveWorkspace' | 'search' | 'workspace' | 'write'
+  'copyVersion' | 'planVersionCopy' | 'saveWorkspace' | 'workspace'
 >;
-
-/** Deleted drafts keep their number but are missing from search results. */
-const numberAttempts = 20;
 
 /**
  * Copies one immutable version into its workflow's next draft.
  *
- * Creating the draft and saving its workspace are separate requests. The created
- * draft is remembered, so running again finishes it instead of adding another.
+ * The service creates the complete draft in one transaction and replays a
+ * repeated command, so running again after a lost response opens the same draft.
  */
 export class DraftCopy {
-  private draft = '';
+  private plan: { command: string; token: string } | null = null;
   constructor(
     private readonly api: DraftCopyPort,
     private readonly source: string,
-    private readonly isNumberTaken: (error: unknown) => boolean,
+    /** False only when the service definitely did not create the draft. */
+    private readonly mayHaveCopied: (error: unknown) => boolean,
   ) {}
 
-  /** Returns the reference of the draft that holds the copied workspace. */
-  async run(document: Workspace): Promise<string> {
-    const resumed = !!this.draft;
-    if (!resumed) {
-      this.draft = await this.createDraft();
-    }
-    const target = await this.api.workspace(this.draft);
-    // An earlier save may have landed although its response was lost.
-    if (resumed && target.reference) {
-      return target.version;
-    }
-    return (await this.api.saveWorkspace(target, document)).version;
-  }
-
-  private async createDraft(): Promise<string> {
-    const source = await this.api.get('workflow-versions', this.source);
-    const workflow = source['workflow_ref_id'];
-    const latest = await this.api.search('workflow-versions', 1, {
-      workflow_ref_id: workflow,
-      size: 1,
-      sort_orders: [{ field_name: 'number', operation: 'desc' }],
-    });
-    const first = Number(latest.items[0]?.['number'] ?? 0) + 1;
-    for (let number = first; ; number++) {
-      try {
-        const created = await this.api.write('workflow-versions', null, {
-          workflow_ref_id: workflow,
-          number,
-          default_priority: source['default_priority'] ?? 0,
-        });
-        return String(created['ref_id']);
-      } catch (error) {
-        if (
-          !this.isNumberTaken(error) ||
-          number - first + 1 >= numberAttempts
-        ) {
-          throw error;
-        }
+  /** Returns the reference of the draft that holds the copy. */
+  async run(): Promise<string> {
+    const source = await this.api.workspace(this.source);
+    this.plan ??= {
+      command: crypto.randomUUID(),
+      token: await this.api.planVersionCopy(this.source, source.reference),
+    };
+    let draft: string;
+    try {
+      draft = await this.api.copyVersion(
+        this.source,
+        this.plan.command,
+        this.plan.token,
+      );
+    } catch (error) {
+      if (!this.mayHaveCopied(error)) {
+        this.plan = null;
       }
+      throw error;
     }
+    // The service copies the graph only. A draft with positions already has its
+    // layout, or belongs to someone who has started editing it.
+    const target = await this.api.workspace(draft);
+    if (
+      Object.keys(source.document.positions).length &&
+      !Object.keys(target.document.positions).length
+    ) {
+      const { positions, viewport, collapsed, routing } = source.document;
+      await this.api.saveWorkspace(target, {
+        ...target.document,
+        positions,
+        viewport,
+        collapsed,
+        routing,
+      });
+    }
+    return draft;
   }
 }

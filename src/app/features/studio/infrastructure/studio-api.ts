@@ -1,8 +1,10 @@
 import { readAuxiliary } from './auxiliary-result';
+import { designerOperations } from './designer-operations';
 import { loadChoices } from './choice-request';
 import { readWorkspace } from '../domain/workspace-document';
 import { OptionInput, OptionPage } from '../../forms/domain/option-coordinator';
 import { readOptionPreview } from './option-preview';
+import { copiedVersion, copyPlan } from './version-copy-decoder';
 import { inject, Injectable } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -35,40 +37,6 @@ import {
   operation,
   specifications,
 } from './resource-specifications';
-const tools = {
-  bindingPreview:
-    'preview_object_fields_api_v1_workflow_versions__ref_id__binding_preview_post',
-  operations: 'get_business_operations_api_v1_step_types_operations_get',
-  workflowGraph: 'get_graph_api_v1_workflow_versions__ref_id__graph_get',
-  workspaceHistory:
-    'workspace_history_api_v1_workflow_versions__ref_id__workspace_history_post',
-  validate: 'validate_form_api_v1_forms_validate_post',
-  behavior: 'preview_behavior_api_v1_forms_behavior_preview_post',
-  navigation: 'preview_navigation_api_v1_forms_navigation_preview_post',
-  options: 'preview_options_api_v1_forms_options_post',
-  schema: 'render_meta_schema_api_v1_forms_render_schema_post',
-  fields: 'get_field_catalog_api_v1_forms_field_catalog_post',
-  graph: 'validate_graph_api_v1_workflows_validate_post',
-  catalog: 'catalog_api_v1_designer_catalog_post',
-  selectors: 'selector_api_v1_designer_selectors__kind__post',
-  selected: 'selected_api_v1_resource_links_selected_post',
-  readiness: 'dependency_readiness_api_v1_designer_dependency_readiness_post',
-  completion: 'completion_api_v1_designer_completion_post',
-  inventory: 'field_inventory_api_v1_designer_field_inventory_post',
-  library: 'search_library_api_v1_designer_library_search_post',
-  selection: 'select_library_api_v1_designer_library_select_post',
-  dependencies:
-    'dependencies_api_v1_designer_library__kind___ref_id__dependencies_post',
-  usage: 'where_used_api_v1_designer_library__kind___ref_id__where_used_post',
-  compare: 'compare_api_v1_designer_library__kind___ref_id__compare_post',
-  guidance: 'guidance_api_v1_designer_library__kind___ref_id__guidance_post',
-  template: 'create_template_api_v1_designer_library_templates_post',
-  explanation:
-    'explanation_api_v1_designer_library_form_versions__ref_id__explanation_post',
-  upgradePreview:
-    'upgrade_preview_api_v1_designer_library_upgrade_preview_post',
-  upgradeApply: 'upgrade_apply_api_v1_designer_library_upgrade_apply_post',
-} satisfies Record<string, ApiOperationId>;
 @Injectable({ providedIn: 'root' })
 export class StudioApi implements StudioPort {
   private readonly api = inject(ApiClient);
@@ -202,11 +170,11 @@ export class StudioApi implements StudioPort {
     path?: Record<string, string>,
     abort?: AbortSignal,
   ): Promise<unknown> {
-    if (!(key in tools)) {
+    if (!(key in designerOperations)) {
       throw Error('Unknown designer operation');
     }
     const response = await this.request(
-      tools[key as keyof typeof tools],
+      designerOperations[key as keyof typeof designerOperations],
       body,
       path,
       abort,
@@ -223,6 +191,33 @@ export class StudioApi implements StudioPort {
   }
   choices(...input: Parameters<StudioPort['choices']>): Promise<AuthorPage> {
     return loadChoices(this.api, ...input);
+  }
+  async planVersionCopy(
+    version: string,
+    workspace: string | null,
+  ): Promise<string> {
+    const response = await this.request(
+      'default_preview_api_v1_workflow_versions__ref_id__default_preview_post',
+      {
+        source_ref_id: version,
+        mode: 'successor',
+        workspace_ref_id: workspace,
+      },
+      { ref_id: version },
+    );
+    return readData(response, copyPlan);
+  }
+  async copyVersion(
+    version: string,
+    command: string,
+    plan: string,
+  ): Promise<string> {
+    const response = await this.request(
+      'default_apply_api_v1_workflow_versions__ref_id__default_apply_post',
+      { command_key: command, plan_token: plan },
+      { ref_id: version },
+    );
+    return readData(response, copiedVersion);
   }
   private workspaceState(value: unknown): WorkspaceState {
     const raw = record(value);

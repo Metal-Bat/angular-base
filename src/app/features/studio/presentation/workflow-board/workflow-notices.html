@@ -21,13 +21,14 @@
   <p class="pending-notice" role="status">
     {{ "Apply or discard pending inspector edits before saving." | localize }}
     {{ "The canvas and step list are locked until then." | localize }}
-    @if (view().dockTab() !== "properties") {
+    @if (view().dockTab() !== "properties" || !view().dockOpen()) {
       <button
         pButton
         severity="secondary"
         size="small"
         type="button"
-        (click)="view().dockTab.set('properties')"
+        [class.dock-only]="view().dockTab() === 'properties'"
+        (click)="openProperties()"
       >
         {{ "Properties" | localize }}
       </button>
