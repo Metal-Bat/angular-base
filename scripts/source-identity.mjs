@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { lstat, readFile, readlink } from "node:fs/promises";
 import { resolve } from "node:path";
 
 // Identity follows the working files, independently of staging or commit history.
@@ -19,7 +19,11 @@ export async function sourceIdentity(root = ".") {
       continue;
     let bytes;
     try {
-      bytes = await readFile(resolve(root, name));
+      const path = resolve(root, name);
+      // Like Git, a link counts as its target path; it may point to a directory.
+      bytes = (await lstat(path)).isSymbolicLink()
+        ? await readlink(path)
+        : await readFile(path);
     } catch (error) {
       if (error.code === "ENOENT") continue;
       throw error;

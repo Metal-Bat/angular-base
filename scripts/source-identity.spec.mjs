@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, rm, unlink, writeFile } from "node:fs/promises";
+import {
+  mkdtemp,
+  mkdir,
+  rm,
+  symlink,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sourceIdentity } from "./source-identity.mjs";
@@ -76,6 +83,26 @@ test("source paths with newlines remain distinct and are included exactly once",
     );
     git(root, "add", ".");
     assert.equal((await sourceIdentity(root)).sha256, before.sha256);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a link to a directory is identified by its target path", async () => {
+  const root = await mkdtemp(join(tmpdir(), "frontend-source-link-"));
+  try {
+    git(root, "init", "--quiet");
+    await mkdir(join(root, "skills"));
+    await writeFile(join(root, "skills/one.md"), "content");
+    await symlink("skills", join(root, "link"));
+    const before = await sourceIdentity(root);
+    assert.deepEqual(
+      before.files.map(([name]) => name),
+      ["link", "skills/one.md"],
+    );
+    await unlink(join(root, "link"));
+    await symlink("elsewhere", join(root, "link"));
+    assert.notEqual((await sourceIdentity(root)).sha256, before.sha256);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
