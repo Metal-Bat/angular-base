@@ -44,7 +44,7 @@ f-flow {
   border-radius: 0.8rem;
   background: var(--console-surface);
   color: var(--console-text);
-  box-shadow: 0 4px 16px rgb(15 23 42 / 8%);
+  box-shadow: var(--console-shadow);
   padding: 0.5rem;
   outline-offset: 4px;
 }

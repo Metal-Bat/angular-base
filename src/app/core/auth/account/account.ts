@@ -1,5 +1,6 @@
 import { LocalizedDateTimePipe } from '../../../shared/ui/localized-datetime-pipe';
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,8 +26,15 @@ type SessionRow = {
 @Component({
   host: { class: 'console-page' },
   selector: 'app-account',
-  imports: [LocalizedDateTimePipe, ButtonDirective, FormsModule, LocalizePipe],
+  imports: [
+    LocalizedDateTimePipe,
+    ButtonDirective,
+    InputText,
+    FormsModule,
+    LocalizePipe,
+  ],
   templateUrl: './account.html',
+  styleUrl: './account.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Account {

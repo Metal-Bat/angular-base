@@ -1,5 +1,6 @@
 import { SelectControl } from '../../../../shared/ui/select-control/select-control';
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,8 +13,15 @@ import { EditorPort } from '../../application/workspace-ports';
 @Component({
   host: { class: 'console-fragment' },
   selector: 'app-case-overrides',
-  imports: [SelectControl, ButtonDirective, FormsModule, LocalizePipe],
+  imports: [
+    SelectControl,
+    ButtonDirective,
+    InputText,
+    FormsModule,
+    LocalizePipe,
+  ],
   templateUrl: './case-overrides.html',
+  styleUrl: './case-overrides.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CaseOverrides {

@@ -51,7 +51,14 @@
   </div>
   <div class="search-term">
     <label for="library-search">{{ "Search" | localize }}</label
-    ><input id="library-search" name="search" [(ngModel)]="search" />
+    ><input
+      class="block"
+      fluid
+      id="library-search"
+      name="search"
+      pInputText
+      [(ngModel)]="search"
+    />
   </div>
   <button pButton type="submit" [disabled]="busy()">
     <i aria-hidden="true" class="pi pi-search"></i
@@ -104,10 +111,22 @@
     <label for="library-ref">{{
       "Exact source version reference" | localize
     }}</label
-    ><input id="library-ref" [(ngModel)]="reference" /><label
-      for="compare-ref"
-      >{{ "Compare with version reference" | localize }}</label
-    ><input id="compare-ref" [(ngModel)]="otherReference" />
+    ><input
+      class="block"
+      fluid
+      id="library-ref"
+      pInputText
+      [(ngModel)]="reference"
+    /><label for="compare-ref">{{
+      "Compare with version reference" | localize
+    }}</label
+    ><input
+      class="block"
+      fluid
+      id="compare-ref"
+      pInputText
+      [(ngModel)]="otherReference"
+    />
     @for (
       tool of ["dependencies", "usage", "compare", "guidance"];
       track tool
@@ -143,7 +162,13 @@
       {{ "Next" | localize }}
     </button>
     <label for="explain-ref">{{ "Form version to explain" | localize }}</label
-    ><input id="explain-ref" [(ngModel)]="formReference" /><button
+    ><input
+      class="block"
+      fluid
+      id="explain-ref"
+      pInputText
+      [(ngModel)]="formReference"
+    /><button
       pButton
       severity="secondary"
       type="button"
@@ -226,15 +251,21 @@
         <option>workflow</option></app-select-control
       ><label for="template-code">{{ "Code" | localize }}</label
       ><input
+        class="block"
+        fluid
         id="template-code"
         name="code"
+        pInputText
         required
         [disabled]="busy()"
         [(ngModel)]="templateCode"
       /><label for="template-name">{{ "Name" | localize }}</label
       ><input
+        class="block"
+        fluid
         id="template-name"
         name="name"
+        pInputText
         required
         [disabled]="busy()"
         [(ngModel)]="templateName"

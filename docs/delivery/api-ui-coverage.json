@@ -47920,7 +47920,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/form-behavior/form-behavior.html",
-      "line": 152,
+      "line": 155,
       "owner": "APP-FE-020",
       "source": "<textarea",
       "disposition": "REPLACE_NORMAL",
@@ -47968,7 +47968,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "line": 168,
+      "line": 193,
       "owner": "APP-FE-027",
       "source": "><textarea",
       "disposition": "REPLACE_NORMAL",
@@ -47976,7 +47976,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/library-tools/library-tools.html",
-      "line": 197,
+      "line": 222,
       "owner": "APP-FE-027",
       "source": "<pre>{{ result() }}</pre>",
       "disposition": "REPLACE_NORMAL",
@@ -48000,7 +48000,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 264,
+      "line": 281,
       "owner": "APP-FE-021",
       "source": "><label for=\"graph-json\">{{",
       "disposition": "REPLACE_NORMAL",
@@ -48008,7 +48008,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 268,
+      "line": 285,
       "owner": "APP-FE-021",
       "source": "><textarea",
       "disposition": "REPLACE_NORMAL",
@@ -48016,7 +48016,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 270,
+      "line": 287,
       "owner": "APP-FE-021",
       "source": "id=\"graph-json\"",
       "disposition": "REPLACE_NORMAL",
@@ -48024,7 +48024,7 @@
     },
     {
       "path": "src/app/features/studio/presentation/workflow-board/workflow-board.html",
-      "line": 273,
+      "line": 290,
       "owner": "APP-FE-021",
       "source": "[(ngModel)]=\"graphJson\"",
       "disposition": "REPLACE_NORMAL",

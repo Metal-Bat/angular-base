@@ -12,8 +12,11 @@
   <label for="current-password">{{ "Current password" | localize }}</label>
   <input
     autocomplete="current-password"
+    class="block"
+    fluid
     id="current-password"
     name="currentPassword"
+    pInputText
     type="password"
     [ngModel]="currentPassword()"
     (ngModelChange)="currentPassword.set($event)"
@@ -21,9 +24,12 @@
   <label for="new-password">{{ "New password" | localize }}</label>
   <input
     autocomplete="new-password"
+    class="block"
+    fluid
     id="new-password"
     minlength="8"
     name="newPassword"
+    pInputText
     type="password"
     [ngModel]="newPassword()"
     (ngModelChange)="newPassword.set($event)"
@@ -138,7 +144,10 @@
   <label for="reset-token">{{ "Reset token" | localize }}</label
   ><input
     autocomplete="off"
+    class="block"
+    fluid
     id="reset-token"
+    pInputText
     type="password"
     [ngModel]="resetToken()"
     (ngModelChange)="resetToken.set($event)"

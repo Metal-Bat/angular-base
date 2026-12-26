@@ -173,7 +173,10 @@
                     "Stable step key" | localize
                   }}</label>
                   <input
+                    class="block"
+                    fluid
                     id="step-key"
+                    pInputText
                     [disabled]="readonly()"
                     [(ngModel)]="stepKey"
                   />
@@ -246,13 +249,27 @@
               <section [attr.aria-label]="'Connections and graph' | localize">
                 <h2>{{ "Connections" | localize }}</h2>
                 <label for="source-port">{{ "Source port" | localize }}</label
-                ><input id="source-port" [(ngModel)]="source" /><label
-                  for="target-port"
-                  >{{ "Target port" | localize }}</label
-                ><input id="target-port" [(ngModel)]="target" /><label
-                  for="outcome"
-                  >{{ "Control outcome" | localize }}</label
-                ><input id="outcome" [(ngModel)]="outcome" /><button
+                ><input
+                  class="block"
+                  fluid
+                  id="source-port"
+                  pInputText
+                  [(ngModel)]="source"
+                /><label for="target-port">{{ "Target port" | localize }}</label
+                ><input
+                  class="block"
+                  fluid
+                  id="target-port"
+                  pInputText
+                  [(ngModel)]="target"
+                /><label for="outcome">{{ "Control outcome" | localize }}</label
+                ><input
+                  class="block"
+                  fluid
+                  id="outcome"
+                  pInputText
+                  [(ngModel)]="outcome"
+                /><button
                   pButton
                   severity="secondary"
                   type="button"
@@ -310,7 +327,10 @@
                 }</app-select-control
               ><label for="selector-search">{{ "Search" | localize }}</label
               ><input
+                class="block"
+                fluid
                 id="selector-search"
+                pInputText
                 [(ngModel)]="selectorSearch"
               /><button
                 pButton

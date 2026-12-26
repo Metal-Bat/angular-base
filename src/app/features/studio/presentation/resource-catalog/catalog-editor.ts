@@ -21,6 +21,7 @@ import { SelectModule } from 'primeng/select';
 import { ControlField } from '../../../../shared/ui/control-field/control-field';
 import { FormsModule } from '@angular/forms';
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import { LocalizePipe } from '../../../../shared/ui/localize-pipe';
 
 @Component({
@@ -32,6 +33,7 @@ import { LocalizePipe } from '../../../../shared/ui/localize-pipe';
     ControlField,
     FormsModule,
     ButtonDirective,
+    InputText,
     LocalizePipe,
   ],
   templateUrl: './catalog-editor.html',

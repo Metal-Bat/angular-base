@@ -14,14 +14,20 @@
     </app-select-control>
     <label for="override-value">{{ "Value" | localize }}</label
     ><input
+      class="block"
+      fluid
       id="override-value"
+      pInputText
       [ngModel]="overrideValue()"
       (ngModelChange)="overrideValue.set($event)"
     />
     <label for="override-reason">{{ "Reason" | localize }}</label
     ><input
+      class="block"
+      fluid
       id="override-reason"
       maxlength="1024"
+      pInputText
       [ngModel]="overrideReason()"
       (ngModelChange)="overrideReason.set($event)"
     />

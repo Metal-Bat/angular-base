@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import { FormChoiceRows } from '../form-choice-rows/form-choice-rows';
 import { SelectControl } from '../../../../shared/ui/select-control/select-control';
 import { LocalizePipe } from '../../../../shared/ui/localize-pipe';
@@ -11,6 +12,7 @@ import type { FormInspector } from '../form-inspector/form-inspector';
     FormChoiceRows,
     FormsModule,
     ButtonModule,
+    InputText,
     SelectControl,
     LocalizePipe,
   ],

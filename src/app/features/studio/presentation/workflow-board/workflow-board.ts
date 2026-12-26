@@ -18,6 +18,7 @@ import { WorkflowEditorPane } from '../workflow-editor-pane/workflow-editor-pane
 import { WorkflowDiagnostics } from './workflow-diagnostics';
 import { SelectControl } from '../../../../shared/ui/select-control/select-control';
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import { readWorkspace } from '../../domain/workspace-document';
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
@@ -56,6 +57,7 @@ import { WorkflowInteractions } from './workflow-interactions';
     WorkflowEditorPane,
     SelectControl,
     ButtonDirective,
+    InputText,
     FormsModule,
     RouterLink,
     NgComponentOutlet,
@@ -237,13 +239,11 @@ export class WorkflowBoard extends WorkflowInteractions {
     if (this.readonly()) {
       return;
     }
-    const steps = graphSteps(next.graph);
-    const validated = readWorkspace(
-      keepDrawnPositions(this.document(), next, this.nodes()),
-    );
+    const keys = new Set(graphSteps(next.graph).map(({ key }) => String(key)));
+    const drawn = keepDrawnPositions(this.document(), next, this.nodes());
+    const validated = readWorkspace(drawn);
     this.history.record(this.document());
     this.document.set(validated);
-    const keys = new Set(steps.map((step) => String(step['key'])));
     this.selectionKeys.update((items) => items.filter((key) => keys.has(key)));
     this.syncSelection(next);
     this.graphJson = JSON.stringify(next.graph, null, 2);

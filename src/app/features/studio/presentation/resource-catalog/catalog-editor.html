@@ -110,6 +110,7 @@
                 />
               } @else {
                 <input
+                  pInputText
                   [attr.maxlength]="field.schema['maxLength'] ?? null"
                   [attr.minlength]="field.schema['minLength'] ?? null"
                   [disabled]="vm.controlsDisabled()"

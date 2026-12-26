@@ -1,4 +1,5 @@
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,8 +16,9 @@ import { AuthSession } from '../auth-session';
 @Component({
   host: { class: 'console-page console-auth' },
   selector: 'app-password-reset',
-  imports: [ButtonDirective, FormsModule, RouterLink, LocalizePipe],
+  imports: [ButtonDirective, InputText, FormsModule, RouterLink, LocalizePipe],
   templateUrl: './password-reset.html',
+  styleUrl: './password-reset.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasswordReset {

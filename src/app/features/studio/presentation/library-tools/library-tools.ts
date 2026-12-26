@@ -4,6 +4,7 @@ import { DialogModule } from 'primeng/dialog';
 import { Locale } from '../../../../core/localization/locale';
 import { RecordTable } from '../../../../shared/ui/record-table/record-table';
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -28,6 +29,7 @@ import { STUDIO_API } from '../../bindings';
     DialogModule,
     RecordTable,
     ButtonDirective,
+    InputText,
     FormsModule,
     RouterLink,
     LocalizePipe,

@@ -79,8 +79,11 @@
       </ul>
       <label for="dependency-name">{{ "Dependency name" | localize }}</label>
       <input
+        class="block"
+        fluid
         id="dependency-name"
         maxlength="32"
+        pInputText
         [disabled]="vm.disabled()"
         [(ngModel)]="vm.dependencyName"
       />
