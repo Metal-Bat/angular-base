@@ -22,13 +22,13 @@ jobs:
       CI: "true"
       NG_CLI_ANALYTICS: "false"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install the committed Node and pnpm toolchain
-        uses: jdx/mise-action@v3
+        uses: jdx/mise-action@v4
         with:
           install_args: node pnpm
       - name: Cache pnpm downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: node_modules/.pnpm-store
           key: pnpm-${{ runner.os }}-${{ hashFiles('mise.toml', 'pnpm-lock.yaml') }}
@@ -51,14 +51,14 @@ jobs:
         run: mise exec -- pnpm run dependencies:report
       - name: Upload release, dependency and browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dependency-reports
           path: artifacts/
           if-no-files-found: warn
           retention-days: 7
       - name: Upload production build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: production-build
           path: dist/ng-architect
@@ -73,9 +73,9 @@ jobs:
       CI: "true"
       NG_CLI_ANALYTICS: "false"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install the committed Node and pnpm toolchain
-        uses: jdx/mise-action@v3
+        uses: jdx/mise-action@v4
         with:
           install_args: node pnpm
       - name: Install exact dependencies
@@ -98,7 +98,7 @@ jobs:
         run: mise exec -- pnpm run test:browser-quality
       - name: Upload Chrome evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: chrome-quality
           path: artifacts/
