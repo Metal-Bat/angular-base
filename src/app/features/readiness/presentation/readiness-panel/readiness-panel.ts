@@ -43,7 +43,16 @@ import {
       @if (note()) {
         <p>{{ note() | localize }}</p>
       }
-      <p-table [value]="rows()">
+      <p-table
+        [pt]="{
+          tableContainer: {
+            tabindex: '0',
+            role: 'region',
+            'aria-label': caption() | localize,
+          },
+        }"
+        [value]="rows()"
+      >
         <ng-template #header
           ><tr>
             <th scope="col">{{ 'Check' | localize }}</th>

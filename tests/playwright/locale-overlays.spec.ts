@@ -86,6 +86,10 @@ for (const code of ['en', 'fa', 'ar'] as const) {
       await anchored(page.locator('.p-select-overlay'), system);
       await page.getByRole('option').first().click();
       await expect(sheet).toBeVisible();
+      // Day buttons are reused across calendar systems, so wait for the new month.
+      await expect(
+        sheet.locator('[data-calendar-day]').first(),
+      ).toHaveAttribute('data-calendar-day', '2026-10-01');
       const day = sheet.locator('[data-calendar-day="2026-10-18"]');
       await day.click();
       await expect(date).toHaveValue('2026-10-18');

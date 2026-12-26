@@ -221,8 +221,9 @@ export const foundationsBrowserScript = `
   const search=document.getElementById('notification-search');search.value='Inbox';search.dispatchEvent(new Event('input',{bubbles:true}));
   services.querySelector('form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
   await wait(()=>!vm.busy()&&vm.total()===31,'applied inbox query');
-  const row=[...services.querySelectorAll('button')].find(button=>button.textContent.trim()==='Inbox fixture subject');
-  row.click();await wait(()=>vm.detail()?.ref==='notice-current','ref refreshed on open');
+  const row=()=>[...services.querySelectorAll('button')].find(button=>button.textContent.trim()==='Inbox fixture subject');
+  await wait(()=>row()&&!row().disabled,'inbox row is enabled after the query');
+  row().click();await wait(()=>vm.detail()?.ref==='notice-current','ref refreshed on open');
   check(vm.detail().read===false,'opening detail does not mark read');
   await wait(()=>[...services.querySelectorAll('button')].some(button=>button.textContent.trim()==='Mark read'&&!button.disabled),'mark-read action ready');
   [...services.querySelectorAll('button')].find(button=>button.textContent.trim()==='Mark read').click();

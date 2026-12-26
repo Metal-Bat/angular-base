@@ -1,3 +1,4 @@
+import { stopBrowser } from "./browser-launch.mjs";
 import { reviewerBrowserJourney } from "./reviewer-browser-journey.mjs";
 import { reviewerRace } from "./reviewer-race.mjs";
 import { publicBrowserStorageCheck } from "./browser-storage-policy.mjs";
@@ -1049,10 +1050,7 @@ try {
     }
   }
   clearTimeout(timeout);
-  if (browser && browser.exitCode === null) {
-    browser.kill("SIGTERM");
-    await once(browser, "exit");
-  }
+  await stopBrowser(browser);
   server.closeAllConnections();
   await new Promise((resolve) => server.close(resolve));
   await rm(profile, { recursive: true, force: true });

@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { observeScreenshotEndpoint } from "./browser-screenshot.mjs";
 export function browserName() {
   return process.env.BROWSER_ENGINE === "chromium" ? "Chromium" : "Firefox";
@@ -51,4 +52,23 @@ export function spawnBrowser(
   if (screenshots)
     browser.captureScreenshot = observeScreenshotEndpoint(browser, engine);
   return browser;
+}
+
+/** A crashed browser has a signal and a null exit code; it will not exit again. */
+export async function stopBrowser(browser) {
+  if (!browser?.pid || browser.exitCode !== null || browser.signalCode !== null)
+    return;
+  const exited = once(browser, "exit");
+  browser.kill("SIGTERM");
+  await exited;
+}
+
+/** Report a browser that dies on its own at once instead of waiting for a timeout. */
+export function onEarlyExit(browser, fail) {
+  browser.on("exit", (code, signal) =>
+    fail({
+      ok: false,
+      error: `${browserName()} exited before reporting a result (${signal ?? `code ${code}`})`,
+    }),
+  );
 }

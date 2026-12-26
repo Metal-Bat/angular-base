@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { spawnBrowser, browserName } from "./browser-launch.mjs";
+import { spawnBrowser, browserName, stopBrowser } from "./browser-launch.mjs";
 import { once } from "node:events";
 import { createSessionBoundary } from "./session-boundary.mjs";
 // Seed only disposable accounts. This runner never logs credentials or response payloads.
@@ -205,10 +205,7 @@ try {
   );
 } finally {
   clearTimeout(timeout);
-  if (browser && browser.exitCode === null) {
-    browser.kill("SIGTERM");
-    await once(browser, "exit");
-  }
+  await stopBrowser(browser);
   await new Promise((resolve) => server.close(resolve));
   await rm(profile, { recursive: true, force: true });
 }

@@ -1,4 +1,14 @@
-<p-table size="small" [value]="messages()">
+<p-table
+  size="small"
+  [pt]="{
+    tableContainer: {
+      tabindex: '0',
+      role: 'region',
+      'aria-label': 'Data table' | localize,
+    },
+  }"
+  [value]="messages()"
+>
   <ng-template #header>
     <tr>
       <th scope="col">{{ "Message key" | localize }}</th>

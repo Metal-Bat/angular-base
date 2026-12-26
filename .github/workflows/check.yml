@@ -36,16 +36,13 @@ jobs:
         run: mise run install
       - name: Install matching Playwright browsers
         run: mise exec -- env PLAYWRIGHT_BROWSERS_PATH=./node_modules/.cache/playwright pnpm exec playwright install --with-deps chromium firefox
-      - name: Install Chrome for browser quality checks
-        id: chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-      - name: Run project checks
+      - name: Run project checks with Firefox
         env:
-          BROWSER_ENGINE: chromium
-          BROWSER_BINARY: ${{ steps.chrome.outputs.chrome-path }}
-        run: mise run check
+          BROWSER_ENGINE: firefox
+        run: |
+          FIREFOX_BINARY="$(ls "$PWD"/node_modules/.cache/playwright/firefox-*/firefox/firefox)"
+          export FIREFOX_BINARY
+          mise run check
       - name: Verify optional webfont registration
         run: mise exec -- pnpm run test:fonts
       - name: Verify failing lint, test and build gates
@@ -66,4 +63,44 @@ jobs:
           name: production-build
           path: dist/ng-architect
           if-no-files-found: error
+          retention-days: 7
+
+  chrome:
+    runs-on: ubuntu-latest
+    # Twelve scopes, each bounded to three minutes, after one install and build.
+    timeout-minutes: 50
+    env:
+      CI: "true"
+      NG_CLI_ANALYTICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the committed Node and pnpm toolchain
+        uses: jdx/mise-action@v3
+        with:
+          install_args: node pnpm
+      - name: Install exact dependencies
+        run: mise run install
+      - name: Install the pinned headless Chrome
+        run: mise exec -- env PLAYWRIGHT_BROWSERS_PATH=./node_modules/.cache/playwright pnpm exec playwright install --with-deps chromium
+      # Ubuntu blocks the user namespaces that Chrome's own sandbox needs. Allow
+      # them for this one binary, so the sandbox stays on.
+      - name: Allow the Chrome sandbox
+        run: |
+          binary="$(ls "$PWD"/node_modules/.cache/playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell)"
+          echo "BROWSER_BINARY=$binary" >> "$GITHUB_ENV"
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile ci-chrome "%s" flags=(unconfined) {\n  userns,\n}\n' "$binary" | sudo tee /etc/apparmor.d/ci-chrome
+          sudo apparmor_parser -r /etc/apparmor.d/ci-chrome
+      - name: Build
+        run: mise exec -- pnpm run build
+      - name: Run browser quality checks with Chrome
+        env:
+          BROWSER_ENGINE: chromium
+        run: mise exec -- pnpm run test:browser-quality
+      - name: Upload Chrome evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-quality
+          path: artifacts/
+          if-no-files-found: warn
           retention-days: 7
