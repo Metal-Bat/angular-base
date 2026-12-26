@@ -8,6 +8,8 @@ export async function choose(
 ): Promise<void> {
   await root.getByRole('combobox', { name, exact: true }).click();
   await page.getByRole('option', { name: value, exact: true }).click();
+  // A closing overlay keeps its options until its animation ends.
+  await expect(page.getByRole('listbox')).toHaveCount(0);
 }
 export async function select(page: Page, key: string): Promise<Locator> {
   await page

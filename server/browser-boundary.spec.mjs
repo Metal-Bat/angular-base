@@ -8,7 +8,12 @@ import { createStaticAssets } from "./static-assets.mjs";
 import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { spawnBrowser, browserName } from "./browser-launch.mjs";
+import {
+  spawnBrowser,
+  browserName,
+  onEarlyExit,
+  stopBrowser,
+} from "./browser-launch.mjs";
 import { once } from "node:events";
 import { createSessionBoundary } from "./session-boundary.mjs";
 
@@ -250,6 +255,7 @@ try {
   browser.on("error", (error) =>
     resolveResult({ ok: false, error: error.message }),
   );
+  onEarlyExit(browser, resolveResult);
   const outcome = await Promise.race([
     result,
     new Promise((resolve) => {
@@ -317,10 +323,7 @@ try {
       browser,
     );
   } finally {
-    if (browser && browser.exitCode === null) {
-      browser.kill("SIGTERM");
-      await once(browser, "exit");
-    }
+    await stopBrowser(browser);
     await Promise.all([
       new Promise((resolve) => browserServer.close(resolve)),
       new Promise((resolve) => upstream.close(resolve)),

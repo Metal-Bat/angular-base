@@ -95,6 +95,7 @@ test('Parallel branches have distinct smooth routes and editable persisted routi
   await confirmation
     .getByRole('button', { name: 'Cancel', exact: true })
     .click();
+  await expect(confirmation).toBeHidden();
   await expect(manual.locator('circle.f-waypoint')).toHaveCount(1);
   await page.getByRole('button', { name: 'Arrange', exact: true }).click();
   await page

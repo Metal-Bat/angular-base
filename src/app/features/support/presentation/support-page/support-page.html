@@ -5,7 +5,15 @@
 <button pButton type="button" [disabled]="busy()" (click)="load(page())">
   {{ "Reload" | localize }}
 </button>
-<p-table [value]="rows()"
+<p-table
+  [pt]="{
+    tableContainer: {
+      tabindex: '0',
+      role: 'region',
+      'aria-label': 'Data table' | localize,
+    },
+  }"
+  [value]="rows()"
   ><ng-template #header
     ><tr>
       <th scope="col">{{ "Category" | localize }}</th>
