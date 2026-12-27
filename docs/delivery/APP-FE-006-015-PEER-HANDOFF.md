@@ -4,7 +4,17 @@ Frontend base revision: `95f88dce6f1a48da87294929041378c174e6b39c` (working chan
 
 The current generated client consumes the actual localized producer contract: 374 operations, 550 schemas. Historical delivery evidence remains intact. This handoff records observed frontend-scope closure and remaining contract gaps; it does not approve new contracts or assert full product readiness.
 
-## APP-FE-014: eligible team selector
+## Current Calendar reconciliation — 2026-11-09
+
+APP-FE-014 is DONE / VERIFIED_INTEGRATED at its original functional scope.
+[Current acceptance and exact evidence](../changes/APP-FE-014-ACCEPTANCE-CLOSURE.md)
+verify the implemented member-only selector, deadline lifecycle, temporal/worker
+and recovery journeys. The older missing-selector description below is historical
+and is not a current producer prerequisite. Its reminder-history caveat remains:
+replacement is explicit because history is not an authoritative configuration.
+Broader product/manual/deployment acceptance remains separate.
+
+## APP-FE-014: eligible team selector — historical intake
 
 `CalendarEventInput.work_group_ref_id` is implemented. `apps/calendar/application/service.py:CalendarService._group` requires the current actor's active membership, even for a superuser. The current administration group selector is protected by group administration authorization. C03 workflow selection context is also permission constrained and does not establish calendar membership eligibility.
 
@@ -44,7 +54,7 @@ These are current gaps, replacing assumptions that all C01–C10 producers are a
 | APP-FE-011 | DONE / VERIFIED_INTEGRATED: actual missing-form repair/return/revalidate, immutable published pins, enabled/disabled clients, expiry and stale/denied cases; complete zero-warning gate passed. Unknown required execution remains unready; no provider probe is invented.                                                                                         |
 | APP-FE-012 | BLOCKED: full MAP recipient/destination coverage, including reserved MAP-07/MAP-08 operation contracts. Current real worker/Redis/SSE delivery, read-only navigation, reconnect and actor cleanup passed.                                                                                                                                                          |
 | APP-FE-013 | DONE / VERIFIED_INTEGRATED: actual recorder outage/recovery, business rollback, safe correlation, headerless intake/non-recursion and operator audit; complete ordinary zero-warning gate passed. Four deliberately induced backend fault records are retained separately.                                                                                         |
-| APP-FE-014 | BLOCKED: membership-aware team selection and full workflow-derived deadline/source matrix. Actual personal-event competing edits, source cancellation, unchanged lost-response replay, UTC+04/all-day/DST and clocked scheduler/worker delivery passed.                                                                                                            |
+| APP-FE-014 | DONE / VERIFIED_INTEGRATED at its original functional scope: current member-only team selection, actual workflow deadlines/completion cancellation, UTC+04/all-day/DST, real worker delivery, conflict/current-read recovery and exact lost-response replay. See the dated closure and complete final gate; manual/product/deployment evidence remains separate.   |
 | APP-FE-015 | DONE / VERIFIED_INTEGRATED: all nine real registered metric/list populations, deletion/date/denied-dimension, unavailable/stale/backend recovery, phone-width resize, RTL and actor cleanup; complete zero-warning gate passed. Unsupported monetary metrics are not offered.                                                                                      |
 
 Manual acceptance, backend final gate, deployment and vendor execution are separate evidence levels. No missing matrix or backend exception is promoted to strict full demo readiness.

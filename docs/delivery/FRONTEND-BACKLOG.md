@@ -352,56 +352,20 @@ Completed implementation plan removed. Scope and acceptance evidence remain in t
 
 ## APP-FE-014 — Deliver the operational calendar and event/reminder experience
 
-Priority: P1  
-Status: BLOCKED  
-Verification: IMPLEMENTED  
-Area: frontend / M4  
-Depends-On: APP-FE-004, APP-FE-005, APP-FE-006, APP-FE-008, APP-BE-016, APP-BE-017  
-Related: Existing localization/pickers; new domain calendar scope  
-Decisions: D03 for Jalali extension; D05 for supported device profile  
-Owner: Codex  
-Estimate: 4–7 person-days; confidence low-to-medium before intake  
-Change-Record: docs/changes/APP-FE-014.md
+Status: DONE
 
-Available frontend slice: Reusable accessible agenda/week/month presentation from the same immutable projection, explicit loading/failure/empty/stale states, timezone captions, Gregorian labels in English/Farsi/Arabic and read-only workflow deadlines. Half-open date windows are bounded to 93 days; all-day dates remain civil dates with exclusive ends; timed instants retain microsecond ordering, valid IANA zones and explicit DST gap/fold handling. Actor reset invalidates old projections.
+Verification: VERIFIED_INTEGRATED
 
-Current C09 personal event CRUD, timezone/DST/all-day behavior, real clocked reminder delivery, competing edits/current-read recovery, atomic source cancellation and unchanged replay after a committed response loss are verified by actual scoped browser runs. Remaining blocker: membership-aware team selection has no suitable producer contract; the full workflow-derived deadline/source matrix is still unverified. Parent completion is blocked. D03 remains Gregorian; no Jalali claim is made.
+Change-Record: [APP-FE-014](../changes/APP-FE-014.md)
 
-Current continuation (2026-10-09): actual C01–C10 producer/client intake is reconciled. Earlier producer-availability statements remain historical; see the current continuation in [APP-FE-014](../changes/APP-FE-014.md). Current implementation and scoped real-service evidence are recorded in [APP-FE-006–015 acceptance](APP-FE-006-015-ACCEPTANCE.md), with [owner-specific remaining acceptance](APP-FE-006-015-PEER-HANDOFF.md). No incomplete parent completion is claimed.
-
-### Goal
-
-Users can see their events and workflow deadlines, manage permitted events and open related work through an accessible calendar.
-
-### Context: preserve and extend
-
-C09; the backend currently supports Gregorian canonical dates, not automatic Jalali conversion. Choose a pinned compatible calendar adapter or an accessible owned agenda; library adoption requires a short capability/license check.
-
-### Implementation sequence
-
-1. Implement agenda/month/week views and a bounded date-range adapter. Keep the agenda as an accessible alternative; show loading, empty, failed and partially stale results distinctly.
-2. Create typed event create/edit/detail dialogs with timed/all-day distinction, timezone, permitted team participants and explicit one-off reminders. Use server validation for ownership and DST issues.
-3. Render workflow-derived due items as linked read-only projections; disable drag/edit actions unless a specific domain deadline-change command exists. Visual movement cannot mutate workflow state.
-4. Integrate preferences, localized formatting, translated controls, keyboard focus and RTL. Do not advertise a Jalali picker until D03 has implemented and tested both parsing and serialization.
-5. Test edits/cancellation after reminder scheduling, range pagination, overlapping/multi-day events, inaccessible targets and open-work deep links. Split .1 agenda/data, .2 visual views/editor, .3 reminders/interaction acceptance.
-
-### Acceptance criteria
-
-- Agenda/month/week agree on the same authorized data and range boundaries.
-- All-day and timed events round-trip without timezone date shifts; obsolete reminders are absent.
-- Derived deadlines cannot be changed by unsupported UI actions; accessibility and RTL are verified.
-
-### Verification and required evidence
-
-Calendar date adapter/unit tests and real backend browser flows; A08/A07/A23. Include UTC+04 and DST zone fixtures, midnight boundaries and all-day exclusive end. mise run check.
-
-### Data, compatibility, rollout and peer handoff
-
-C09 → notifications/preferences/resource links. Recurrence, external sync, holidays and Jalali are not quietly implemented as incomplete toggles.
-
-### Completion instruction
-
-Follow the full execution rules below. Record exact files reused/changed, contract IDs, migration/seed impact, focused and full commands, warnings/skips, and peer limits. Update the task and docs/changes/APP-FE-014.md only from observed evidence. Do not label a missing service, unresolved warning or required untested action complete.
+The existing Calendar now satisfies its functional task acceptance: agenda/month/week,
+permitted personal/team event editing, civil/timezone/DST semantics, read-only workflow
+deadlines, reminders, current-reference recovery and exact uncertain-command replay.
+[Requirement-to-evidence closure](../changes/APP-FE-014-ACCEPTANCE-CLOSURE.md) records
+the current 40-scenario foundation and 8-scenario Calendar service profiles, the
+source-matched complete gate, bounded paging/unit/browser coverage and final gate.
+The old membership and deadline blockers are historical. Existing master, full-product
+accessibility/performance, hosted/deployed and user-acceptance owners remain open.
 
 <a id="app-fe-015"></a>
 
@@ -2268,3 +2232,26 @@ the private-assistant contract prerequisites remain unchanged.
 ## Integration gap continuation — 2026-10-28
 
 The selected APP-FE-012/014/023/024/025/030 slices are implemented. [Current behavior, exact producer intake, actual paired/browser evidence and final full-gate receipt](../changes/APP-FE-INTEGRATION-2026-10-28.md) govern their scoped acceptance. Parent and private-assistant IDs/history remain unchanged; hosted/deployed/live-provider/manual/user acceptance is not inferred.
+
+## Three recovery repairs — 2026-11-09
+
+Existing APP-FE-012/014/023 owners repair notification page races, Calendar
+confirmation concurrency and invalid object-field replacement. [Scope, retained
+red tests and current verification receipts](../changes/APP-FE-THREE-REPAIRS-2026-11-09.md)
+qualify these three repairs only; parent statuses and historical evidence remain
+unchanged.
+
+## Named paired smoke evidence — 2026-11-09
+
+APP-FE-037 extends its existing requester/reviewer smoke journey with a bounded
+post-assertion scenario ledger and strict profile auditing. [Implementation and
+current receipt requirements](../changes/APP-FE-037-SMOKE-EVIDENCE.md) close only
+the prior missing-ledger delta; broader parent/demo/deployment status is unchanged.
+
+## Calendar functional task closure — 2026-11-09
+
+APP-FE-014 is DONE / VERIFIED_INTEGRATED at its original functional Calendar scope.
+[The acceptance reconciliation](../changes/APP-FE-014-ACCEPTANCE-CLOSURE.md) retains
+historical blockers, actual current service receipts, complete gate evidence and
+separate manual/product/deployment boundaries. No other APP or consistency parent
+is closed by this result.

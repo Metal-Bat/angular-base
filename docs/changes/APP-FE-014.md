@@ -90,3 +90,19 @@ selector dependency. Existing parent status and historical acceptance remain.
 ## Integration continuation — 2026-10-28
 
 The selected current consumer/producer gap is implemented in the [integration record](APP-FE-INTEGRATION-2026-10-28.md). That record and its final current-source receipt govern this scoped acceptance; historical results and broader parent/external acceptance remain unchanged.
+
+## Recovery repair — 2026-11-09
+
+The existing owner repairs repeated saves during reminder confirmation. [The three-repair record](APP-FE-THREE-REPAIRS-2026-11-09.md) records the reproduced regression, implementation, actual verification commands and final receipt requirements. Broader parent acceptance and historical evidence remain unchanged.
+
+## Functional task closure — 2026-11-09
+
+Current status: DONE / VERIFIED_INTEGRATED at the original Calendar functional
+scope. [The requirement-to-evidence closure](APP-FE-014-ACCEPTANCE-CLOSURE.md)
+reconciles the historical membership/deadline blocker prose against the current
+producer and existing consumer, 40 actual foundation scenarios, eight actual
+Calendar scenarios and the exact current complete gate. The final documentation-
+qualified gate and current source identities are retained in its completion receipt.
+Broader visual-master, manual/device/performance, hosted/deployed and product-owner
+acceptance remain with their original tasks; earlier source-qualified history is
+unchanged.
