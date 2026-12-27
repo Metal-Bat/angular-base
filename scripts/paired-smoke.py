@@ -46,6 +46,8 @@ artifacts.mkdir(parents=True, exist_ok=True)
 evidence = {"form_designer_scope": args.form_designer_scope, "task_scope": args.foundation_task or "full", "started_at": time.time(), "evidence": "real HTTP / disposable services", "commands": [],
             "browser_version": subprocess.check_output([os.getenv("FIREFOX_BINARY", "firefox"), "--version"], text=True).strip(),
             "limits": ["No live vendor/deployment/manual accessibility acceptance" if args.notifications or args.foundations else "No worker/provider/deployment/manual accessibility acceptance", "Foundation scope: actual contract/persistence and clocked scheduler/worker; full MAP coverage and team-member selection remain separate" if args.foundations else "C02-C13 new producer APIs are consumed by their owning tasks"]}
+if not args.notifications and not args.foundations and os.getenv("RECEIPT_BROWSER_CHECKS") != "1":
+    evidence["browser_profile"] = "requester-reviewer/1"
 
 
 def execute(label, command, cwd, env, log):

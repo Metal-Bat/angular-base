@@ -1,3 +1,7 @@
+import {
+  requesterReviewerProfile,
+  requesterReviewerScenariosComplete,
+} from "../server/requester-reviewer-scenarios.mjs";
 // Evidence remains scoped; a passing profile never establishes whole-product acceptance.
 export const requiredCheckStages = [
   "format:check",
@@ -113,6 +117,17 @@ export function pairedEvidence(manifest, browser, currentFrontendSha) {
     issues.push("Paired commands failed or lack log identities");
   const scenarioEvidence =
     Array.isArray(browser?.scenarios) && browser.scenarios.length > 0;
+  if (
+    (manifest.browser_profile !== undefined ||
+      browser?.scenario_profile !== undefined) &&
+    (manifest.browser_profile !== requesterReviewerProfile ||
+      browser?.scenario_profile !== requesterReviewerProfile ||
+      !requesterReviewerScenariosComplete(browser?.scenarios))
+  ) {
+    issues.push(
+      "Requester/reviewer scenario ledger is incomplete or mismatched",
+    );
+  }
   const liveInboxEvidence =
     manifest.actual_inbox_contract_match === true &&
     hash(manifest.inbox_contract_sha256) &&
@@ -139,6 +154,7 @@ export function pairedEvidence(manifest, browser, currentFrontendSha) {
     issues,
     currentFrontendSource: current,
     scope: manifest.task_scope ?? "unrecorded",
+    browserProfile: manifest.browser_profile ?? null,
     scenarios: browser?.scenarios ?? [],
     liveInbox: liveInboxEvidence ? browser.live : null,
     frontendCommit: manifest.frontend_commit,

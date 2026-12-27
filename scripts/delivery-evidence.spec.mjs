@@ -69,6 +69,59 @@ test("retains the existing notification observation format without inventing sce
     "NOT_VERIFIED",
   );
 });
+test("requires every named requester/reviewer checkpoint in order for its declared profile", () => {
+  const producer = { ...manifest(), browser_profile: "requester-reviewer/1" };
+  const scenarios = [
+    "Requester authentication and eligible catalog",
+    "Requester exact decimal save",
+    "Requester stable row duplication",
+    "Requester submission and waiting process timeline",
+    "Reviewer claim and private field policy",
+    "Reviewer save and explicit human approval",
+    "Public browser storage only",
+  ];
+  const report = {
+    ...browser,
+    scenario_profile: producer.browser_profile,
+    scenarios,
+  };
+  assert.equal(
+    pairedEvidence(producer, report, sha).browserProfile,
+    producer.browser_profile,
+  );
+  assert.equal(
+    pairedEvidence(producer, report, sha).status,
+    "VERIFIED_SCOPED_PAIR",
+  );
+  for (const patch of [
+    { scenarios: undefined },
+    { scenarios: [] },
+    { scenarios: scenarios.slice(0, -1) },
+    { scenarios: [...scenarios, scenarios[0]] },
+    { scenarios: [...scenarios].reverse() },
+    { scenarios: ["Unrecorded success"] },
+    { scenario_profile: undefined },
+    { scenario_profile: "requester-reviewer/2" },
+    { status: "failed" },
+    { diagnostics: ["unexpected warning"] },
+  ]) {
+    assert.equal(
+      pairedEvidence(producer, { ...report, ...patch }, sha).status,
+      "NOT_VERIFIED",
+      JSON.stringify(patch),
+    );
+  }
+  assert.equal(
+    pairedEvidence({ ...producer, browser_profile: "unknown/1" }, report, sha)
+      .status,
+    "NOT_VERIFIED",
+  );
+  assert.equal(
+    pairedEvidence({ ...producer, browser_profile: undefined }, report, sha)
+      .status,
+    "NOT_VERIFIED",
+  );
+});
 test("rejects partial, drifting, diagnostic and fixture evidence even with exit zero", () => {
   const cases = [
     { ended_at: undefined },
