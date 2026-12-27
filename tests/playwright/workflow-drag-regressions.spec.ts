@@ -101,7 +101,7 @@ test('A published version can be copied into an editable draft', async ({
   expect(planned).toEqual({
     source_ref_id: 'fixture-flow',
     mode: 'successor',
-    workspace_ref_id: 'workspace',
+    workspace_ref_id: 'fixture-workspace',
   });
   expect(applied).toMatchObject({ plan_token: 'signed-plan' });
   expect(Object.keys(saved!.positions)).toHaveLength(2);
