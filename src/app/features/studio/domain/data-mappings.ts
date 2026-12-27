@@ -189,6 +189,9 @@ export function replaceMapping(
   const target = projection
     ? schemaAt(old['target_schema'] as JsonObject, String(projection['path']))
     : null;
+  if (projection && !target) {
+    throw Error('Choose an unused declared object field.');
+  }
   const editNodes = target
     ? nodes.map((node) =>
         node.key === old['step']

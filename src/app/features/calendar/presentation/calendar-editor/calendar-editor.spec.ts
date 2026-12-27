@@ -186,6 +186,7 @@ describe('Calendar command recovery and exact schedules', () => {
     );
     expect(save).not.toHaveBeenCalled();
     expect(vm.reminder).toBe('900');
+    expect(vm.busy()).toBe(false);
   });
   it('keeps confirmed conflict edits available for repair', async () => {
     save.mockRejectedValueOnce(
@@ -203,6 +204,47 @@ describe('Calendar command recovery and exact schedules', () => {
     expect(vm.dirty()).toBe(true);
     await vm.save();
     expect(save).toHaveBeenCalledTimes(1);
+  });
+  it('allows only one save intent while reminder confirmation is pending', async () => {
+    const confirmations: ((value: boolean) => void)[] = [];
+    vi.mocked(TestBed.inject(Feedback).confirm).mockImplementation(
+      () => new Promise((resolve) => confirmations.push(resolve)),
+    );
+    save.mockResolvedValue(item);
+    const fixture = TestBed.createComponent(CalendarEditor);
+    fixture.componentRef.setInput('item', item);
+    await fixture.whenStable();
+    const vm = fixture.componentInstance;
+    vm.title = 'One deliberate edit';
+    vm.reminder = 'none';
+    const first = vm.save();
+    const second = vm.save();
+    expect(vm.busy()).toBe(true);
+    const calls = vi.mocked(TestBed.inject(Feedback).confirm).mock.calls.length;
+    confirmations.forEach((resolve) => resolve(true));
+    await Promise.all([first, second]);
+    expect(calls).toBe(1);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(vm.busy()).toBe(false);
+  });
+  it('does not dispatch an old confirmation after the account changes', async () => {
+    let confirm!: (value: boolean) => void;
+    vi.mocked(TestBed.inject(Feedback).confirm).mockImplementation(
+      () => new Promise((resolve) => (confirm = resolve)),
+    );
+    const fixture = TestBed.createComponent(CalendarEditor);
+    fixture.componentRef.setInput('item', item);
+    await fixture.whenStable();
+    const vm = fixture.componentInstance;
+    vm.reminder = 'none';
+    const pending = vm.save();
+    TestBed.inject(ActorState).reset();
+    confirm(true);
+    await pending;
+    expect(save).not.toHaveBeenCalled();
+    expect(vm.title).toBe('');
+    expect(vm.busy()).toBe(false);
+    expect(vm.uncertain()).toBe(false);
   });
   it('requires a chosen group and preserves the exact uncertain command', async () => {
     save.mockRejectedValueOnce(new ApiFailure(0, null, null, [], true));

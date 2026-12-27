@@ -1,4 +1,5 @@
 import { expect, test } from './fixtures';
+import { choose } from './data-mapping-helpers';
 
 test('Calendar chips open anchored source details before current-reference editing or deletion', async ({
   page,
@@ -149,6 +150,26 @@ test('Calendar chips open anchored source details before current-reference editi
   expect(await transition.evaluate((value) => value.state.overlap)).toBe(false);
   await transition.evaluate((value) => value.stop());
   await transition.dispose();
+  await choose(page, editor, 'Reminder', 'None');
+  const save = editor.getByRole('button', { name: 'Save', exact: true });
+  await save.click();
+  const saveConfirmation = page.getByRole('dialog', {
+    name: 'Confirm action',
+    exact: true,
+  });
+  await expect(saveConfirmation).toContainText(
+    'Replace the existing reminder configuration?',
+  );
+  await expect(save).toBeDisabled();
+  await expect(editor.getByLabel('Title', { exact: true })).toBeDisabled();
+  await saveConfirmation
+    .getByRole('button', { name: 'Cancel', exact: true })
+    .click();
+  await expect(save).toBeEnabled();
+  await expect(editor.getByLabel('Title', { exact: true })).toHaveValue(
+    'Current appointment',
+  );
+  await choose(page, editor, 'Reminder', 'Choose replacement reminders');
   await editor.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(chip).toBeFocused();
   await chip.click();

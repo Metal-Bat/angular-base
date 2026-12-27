@@ -205,6 +205,9 @@ export class NotificationPreview {
         if (!current()) {
           return;
         }
+        if (index !== this.page()) {
+          continue;
+        }
         this.items.set(page.items);
         this.unreadCount.set(unread);
         this.totalPages.set(page.totalPages);
@@ -245,7 +248,7 @@ export class NotificationPreview {
           }
         }
       } catch {
-        if (current()) {
+        if (current() && index === this.page()) {
           this.unreadCount.set(null);
           this.status.set('error');
         }

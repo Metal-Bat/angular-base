@@ -134,6 +134,29 @@ describe('One actor-owned live notification connection', () => {
     expect(service.items()).toEqual([]);
     expect(service.alerts()).toEqual([]);
   });
+  it('keeps superseded page rows out of the preview while the requested page loads', async () => {
+    const service = await connected();
+    let first!: (value: Page<InboxItem>) => void;
+    let second!: (value: Page<InboxItem>) => void;
+    search
+      .mockImplementationOnce(() => new Promise((resolve) => (first = resolve)))
+      .mockImplementationOnce(
+        () => new Promise((resolve) => (second = resolve)),
+      );
+    const revision = service.revision();
+    const work = service.load(1);
+    const next = service.load(2);
+    first(page([item('superseded')]));
+    await vi.waitFor(() => expect(second).toBeTypeOf('function'));
+    expect(service.items().map((row) => row.ref_id)).toEqual(['notice']);
+    expect(service.revision()).toBe(revision);
+    expect(service.status()).toBe('loading');
+    second({ ...page([item('requested')]), page: 2, totalPages: 2 });
+    await Promise.all([work, next]);
+    expect(service.items().map((row) => row.ref_id)).toEqual(['requested']);
+    expect(service.page()).toBe(2);
+    expect(service.revision()).toBe(revision + 1);
+  });
   it('does not replay unread rows as alerts on reconnection or leak malformed events', async () => {
     const service = await connected();
     event(

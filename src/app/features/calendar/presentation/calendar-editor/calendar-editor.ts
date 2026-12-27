@@ -277,29 +277,29 @@ export class CalendarEditor {
     }
     const generation = this.generation;
     this.error.set('');
-    try {
-      if (!this.pending) {
-        const body = this.body();
-        if (
-          this.item() &&
-          !(await this.feedback.confirm(
-            'Replace the existing reminder configuration?',
-          ))
-        ) {
-          return;
-        }
-        if (generation !== this.generation) {
-          return;
-        }
-        this.pending = body;
-        this.targetRef = this.item()?.ref_id;
-      }
-    } catch {
-      this.error.set('Check the highlighted fields before continuing.');
-      return;
-    }
     this.busy.set(true);
     try {
+      try {
+        if (!this.pending) {
+          const body = this.body();
+          if (
+            this.item() &&
+            !(await this.feedback.confirm(
+              'Replace the existing reminder configuration?',
+            ))
+          ) {
+            return;
+          }
+          if (generation !== this.generation) {
+            return;
+          }
+          this.pending = body;
+          this.targetRef = this.item()?.ref_id;
+        }
+      } catch {
+        this.error.set('Check the highlighted fields before continuing.');
+        return;
+      }
       const item = await this.api.save(this.pending, this.targetRef);
       if (generation !== this.generation) {
         return;

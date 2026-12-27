@@ -166,3 +166,27 @@ it('maps a declared nested destination with exact source and pinned target decla
     target_projection: { path: '/person/name' },
   });
 });
+it('rejects an edited projection whose destination is absent without changing the graph', () => {
+  const current = addObjectField(
+    graph,
+    'assemble',
+    port,
+    nodes,
+    null,
+    0,
+    '',
+    'count',
+    { type: 'integer' },
+  );
+  const original = current['bindings'] as JsonObject[];
+  const row = {
+    ...original[0],
+    target_projection: { dialect: 'bpms.binding.object/1', path: '/missing' },
+  };
+  const stale = { ...current, bindings: [row] };
+  const before = structuredClone(stale);
+  expect(() =>
+    replaceMapping(stale, connectionKey('data', row), nodes, null, {}),
+  ).toThrow('Choose an unused declared object field.');
+  expect(stale).toEqual(before);
+});

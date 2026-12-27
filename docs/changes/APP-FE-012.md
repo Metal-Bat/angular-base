@@ -81,3 +81,7 @@ Closure boundary: the feature is implemented, with four passing notification uni
 ## Integration continuation — 2026-10-28
 
 The selected current consumer/producer gap is implemented in the [integration record](APP-FE-INTEGRATION-2026-10-28.md). That record and its final current-source receipt govern this scoped acceptance; historical results and broader parent/external acceptance remain unchanged.
+
+## Recovery repair — 2026-11-09
+
+The existing owner repairs superseded notification page responses. [The three-repair record](APP-FE-THREE-REPAIRS-2026-11-09.md) records the reproduced regression, implementation, actual verification commands and final receipt requirements. Broader parent acceptance and historical evidence remain unchanged.
